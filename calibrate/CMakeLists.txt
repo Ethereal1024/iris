@@ -7,7 +7,7 @@ project(calibrate LANGUAGES CXX)
 
 find_package(OpenCV REQUIRED)
 
-add_library(${PROJECT_NAME}
+add_library(${PROJECT_NAME} STATIC
   camera_calibrate.cpp
 )
 

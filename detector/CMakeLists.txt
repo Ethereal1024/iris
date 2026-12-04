@@ -17,4 +17,6 @@ target_include_directories(${PROJECT_NAME} INTERFACE
 )
 
 target_link_libraries(${PROJECT_NAME} INTERFACE
-backend ${OpenCV_LIBS})
+  backend
+  ${OpenCV_LIBS}
+)

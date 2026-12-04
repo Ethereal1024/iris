@@ -9,7 +9,7 @@ add_subdirectory(camera)
 add_subdirectory(detector)
 add_subdirectory(calibrate)
 
-add_library(${PROJECT_NAME} 
+add_library(${PROJECT_NAME} STATIC
   iris.cpp
 )
 

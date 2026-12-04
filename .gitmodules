@@ -1,0 +1,3 @@
+[submodule "qianli_cmake"]
+	path = qianli_cmake
+	url = https://github.com/Ethereal1024/qianli_cmake.git

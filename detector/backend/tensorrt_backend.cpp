@@ -1,11 +1,11 @@
-#include "ql/tensorrt_backend.hpp"
+#include "iris/tensorrt_backend.hpp"
 
 #include <NvOnnxParser.h>
 
 #include <filesystem>
 #include <fstream>
 
-namespace ql
+namespace iris
 {
 
 void TensorrtLogger::log(Severity severity, const char * msg) noexcept
@@ -137,4 +137,4 @@ void TensorrtBackend::build_engine_from_onnx(
   delete builder;
 }
 
-}  // namespace ql
+}  // namespace iris

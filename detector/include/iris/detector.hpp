@@ -3,7 +3,7 @@
 
 #include <opencv2/opencv.hpp>
 
-namespace ql
+namespace iris
 {
 
 template <typename T>
@@ -16,6 +16,6 @@ protected:
   virtual std::vector<T> detect(const cv::Mat & input) = 0;
 };
 
-}  // namespace ql
+}  // namespace iris
 
 #endif

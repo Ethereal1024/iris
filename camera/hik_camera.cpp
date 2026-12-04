@@ -1,4 +1,4 @@
-#include "ql/hik_camera.hpp"
+#include "iris/hik_camera.hpp"
 
 #include "MvCameraControl.h"
 

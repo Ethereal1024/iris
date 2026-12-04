@@ -6,7 +6,7 @@
 
 #include "backend.hpp"
 
-namespace ql
+namespace iris
 {
 
 class TensorrtLogger : public nvinfer1::ILogger
@@ -39,6 +39,6 @@ private:
   size_t output_bytes_ = 0;
   std::vector<int> output_shape_;
 };
-}  // namespace ql
+}  // namespace iris
 
 #endif

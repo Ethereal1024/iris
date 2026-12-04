@@ -1,7 +1,0 @@
-#include "ql/backend.hpp"
-#include "ql/camera.hpp"
-#include "ql/detector.hpp"
-#include "ql/hik_camera.hpp"
-#include "ql/tensorrt_backend.hpp"
-#include "ql/yolo_detector.hpp"
-#include "ql/camera_calibrate.hpp"

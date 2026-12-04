@@ -1,9 +1,9 @@
 #pragma once
 
 #include "detector.hpp"
-#include "ql/backend.hpp"
+#include "iris/backend.hpp"
 
-namespace ql
+namespace iris
 {
 template <typename T>
 class YoloDetector : public Detector<T>
@@ -28,6 +28,6 @@ private:
   cv::Size input_size_;
 };
 
-}  // namespace ql
+}  // namespace iris
 
 #include "yolo_detector.tpp"

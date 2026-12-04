@@ -3,7 +3,7 @@
 
 #include <opencv2/opencv.hpp>
 
-namespace ql
+namespace iris
 {
 
 class Backend
@@ -13,6 +13,6 @@ public:
   virtual void infer(const cv::Mat & blob, std::vector<cv::Mat> & outputs) = 0;
 };
 
-}  // namespace ql
+}  // namespace iris
 
 #endif

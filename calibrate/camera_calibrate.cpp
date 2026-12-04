@@ -1,6 +1,6 @@
-#include "ql/camera_calibrate.hpp"
+#include "iris/camera_calibrate.hpp"
 
-namespace ql
+namespace iris
 {
 
 CameraCalibrator::CameraCalibrator(cv::Size board_size, float square_size)
@@ -52,4 +52,4 @@ CameraParams CameraCalibrator::calibrate(const std::vector<cv::Mat> & images)
   return camParams;
 }
 
-}  // namespace ql
+}  // namespace iris

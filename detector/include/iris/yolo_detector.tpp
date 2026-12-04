@@ -1,6 +1,6 @@
 #include "yolo_detector.hpp"
 
-namespace ql
+namespace iris
 {
 
 template<typename T>
@@ -47,4 +47,4 @@ float YoloDetector<T>::standarlize(const cv::Mat & input, cv::Mat & output)
   return scale;
 }
 
-}  // namespace ql
+}  // namespace iris

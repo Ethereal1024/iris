@@ -2,7 +2,7 @@
 
 #include <opencv2/opencv.hpp>
 
-namespace ql
+namespace iris
 {
 
 struct CameraParams
@@ -23,4 +23,4 @@ private:
   float square_size_;
 };
 
-}  // namespace ql
+}  // namespace iris

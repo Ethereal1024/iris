@@ -24,7 +24,8 @@ HikCamera::HikCamera(float exposure_ms, float gain)
 ImageStamped HikCamera::read()
 {
   MV_FRAME_OUT outFrame;
-  MV_CC_GetImageBuffer(handle_, &outFrame, 100);
+  int ret = MV_E_UNKNOW;
+  while (ret != MV_OK) ret = MV_CC_GetImageBuffer(handle_, &outFrame, 100);
   auto ts = std::chrono::steady_clock::now();
   cv::Mat cvImg(
     cv::Size(outFrame.stFrameInfo.nWidth, outFrame.stFrameInfo.nHeight), CV_8U, outFrame.pBufAddr);

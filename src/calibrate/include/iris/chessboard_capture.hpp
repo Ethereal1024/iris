@@ -6,6 +6,6 @@
 namespace iris
 {
 
-std::vector<cv::Mat> chessboard_capture(Camera & camera);
+std::vector<cv::Mat> chessboard_capture(Camera & camera, cv::Size board_size);
 
 }

@@ -3,20 +3,21 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-project(detector LANGUAGES CXX)
+project(calibrate LANGUAGES CXX)
 
 find_package(OpenCV REQUIRED)
 
-add_subdirectory(backend)
+add_library(${PROJECT_NAME} STATIC
+  src/camera_calibrate.cpp
+)
 
-add_library(${PROJECT_NAME} INTERFACE)
-
-target_include_directories(${PROJECT_NAME} INTERFACE
+target_include_directories(${PROJECT_NAME} PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
   ${OpenCV_INCLUDE_DIRS}
 )
 
-target_link_libraries(${PROJECT_NAME} INTERFACE
-  backend
+target_link_libraries(${PROJECT_NAME} PUBLIC
   ${OpenCV_LIBS}
 )
+
+add_library(iris::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

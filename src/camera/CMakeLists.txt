@@ -16,7 +16,7 @@ find_library(MVS_CAMERA_LIB
 )
 
 add_library(${PROJECT_NAME} STATIC
-  hik_camera.cpp
+  src/hik_camera.cpp
 )
 
 target_include_directories(${PROJECT_NAME}
@@ -33,3 +33,5 @@ PUBLIC
 PRIVATE
   ${MVS_CAMERA_LIB}
 )
+
+add_library(iris::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

@@ -5,12 +5,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(iris LANGUAGES CXX)
 
-add_subdirectory(camera)
-add_subdirectory(detector)
-add_subdirectory(calibrate)
+add_subdirectory(src/camera)
+add_subdirectory(src/detector)
+add_subdirectory(src/calibrate)
 
 add_library(${PROJECT_NAME} STATIC
-  iris.cpp
+  src/iris.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -18,7 +18,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
-  camera
-  detector
-  calibrate
+  iris::camera
+  iris::detector
+  iris::calibrate
 )

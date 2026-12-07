@@ -9,6 +9,7 @@ find_package(OpenCV REQUIRED)
 
 add_library(${PROJECT_NAME} STATIC
   src/camera_calibrate.cpp
+  src/chessboard_capture.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -18,6 +19,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
   ${OpenCV_LIBS}
+  iris::camera
 )
 
 add_library(iris::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

@@ -1,14 +1,20 @@
-#ifndef PINGPONG_CAMERA
-#define PINGPONG_CAMERA
+#pragma once
 
 #include <chrono>
 #include <opencv2/opencv.hpp>
+
+namespace iris {
+
+struct ImageStamped {
+  cv::Mat image;
+  std::chrono::steady_clock::time_point timestamp;
+};
 
 class Camera
 {
 public:
   virtual ~Camera() = default;
-  virtual void read(cv::Mat & img, std::chrono::steady_clock::time_point & timestamp) = 0;
+  virtual ImageStamped read() = 0;
 };
 
-#endif  // CAMERA
+}

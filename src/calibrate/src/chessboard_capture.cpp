@@ -5,6 +5,8 @@
 #include <thread>
 #include <vector>
 
+#include "iris/time_limit.hpp"
+
 namespace iris
 {
 
@@ -17,7 +19,7 @@ struct FindCornersResult
 std::vector<cv::Mat> chessboard_capture(Camera & camera, cv::Size board_size)
 {
   std::vector<cv::Mat> imgs;
-  std::queue<std::future<FindCornersResult>> workers;
+  TimeLimit limit(20);
   while (true) {
     ImageStamped imgst = camera.read();
     cv::Mat & img = imgst.image;
@@ -27,29 +29,20 @@ std::vector<cv::Mat> chessboard_capture(Camera & camera, cv::Size board_size)
 
     cv::Mat img_show = img.clone();
 
-    while (
-      !workers.empty() &&
-      (workers.front().valid() == false ||
-       workers.front().wait_for(std::chrono::seconds(0)) == std::future_status::ready))
-      workers.pop();
-
     bool update = cv::checkChessboard(gray, board_size);
     if (update) {
-      workers.push(std::async(std::launch::async, [=] {
+      using namespace std::chrono_literals;
+      auto fut = limit.invoke_time_limited(100ms, [=] {
         FindCornersResult result;
         result.found = cv::findChessboardCorners(gray, board_size, result.corners);
         return result;
-      }));
-      
-      if (!workers.empty()) {
-        using namespace std::chrono_literals;
-        auto & fut = workers.back();
-        if (fut.wait_for(100ms) == std::future_status::ready) {
-          FindCornersResult result = fut.get();
-          std::vector<cv::Point2f> & corners = result.corners;
-          bool found = result.found;
-          cv::drawChessboardCorners(img_show, board_size, corners, found);
-        }
+      });
+
+      if (fut.valid()) {
+        FindCornersResult result = fut.get();
+        std::vector<cv::Point2f> & corners = result.corners;
+        bool found = result.found;
+        cv::drawChessboardCorners(img_show, board_size, corners, found);
       }
     }
 

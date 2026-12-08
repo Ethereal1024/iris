@@ -7,6 +7,7 @@ project(thread LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
   src/thread_pool.cpp
+  src/time_limit.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC

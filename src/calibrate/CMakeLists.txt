@@ -20,6 +20,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 target_link_libraries(${PROJECT_NAME} PUBLIC
   ${OpenCV_LIBS}
   iris::camera
+  iris::thread
 )
 
 add_library(iris::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

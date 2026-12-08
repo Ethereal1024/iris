@@ -16,9 +16,19 @@ struct FindCornersResult
   bool found;
 };
 
-std::vector<cv::Mat> chessboard_capture(Camera & camera, cv::Size board_size)
+void chessboard_capture(
+  Camera & camera, const cv::Size & board_size, const float square_size,
+  std::vector<std::vector<cv::Point3f>> & obj_points,
+  std::vector<std::vector<cv::Point2f>> & img_points, cv::Size & img_size)
 {
-  std::vector<cv::Mat> imgs;
+  std::vector<cv::Point3f> obj;
+  for (int i = 0; i < board_size.height; ++i) {
+    for (int j = 0; j < board_size.width; ++j) {
+      obj.emplace_back(j * square_size, i * square_size, 0);
+    }
+  }
+  img_size = camera.read().image.size();
+
   TimeLimit limit(20);
   while (true) {
     ImageStamped imgst = camera.read();
@@ -28,6 +38,7 @@ std::vector<cv::Mat> chessboard_capture(Camera & camera, cv::Size board_size)
     cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
 
     cv::Mat img_show = img.clone();
+    std::vector<cv::Point2f> corners;
 
     bool update = cv::checkChessboard(gray, board_size);
     if (update) {
@@ -40,21 +51,27 @@ std::vector<cv::Mat> chessboard_capture(Camera & camera, cv::Size board_size)
 
       if (fut.valid()) {
         FindCornersResult result = fut.get();
-        std::vector<cv::Point2f> & corners = result.corners;
-        bool found = result.found;
-        cv::drawChessboardCorners(img_show, board_size, corners, found);
+        corners = result.corners;
+        cv::drawChessboardCorners(img_show, board_size, corners, result.found);
       }
     }
 
-    cv::imshow("Press q to quit, c to capture", img_show);
+    cv::imshow("Press q to quit, r to record", img_show);
     auto key = cv::waitKey(1);
     if (key == 'q')
       break;
-    else if (key != 'c')
+    else if (key != 'r')
       continue;
-    imgs.push_back(img.clone());
+
+    if (!corners.empty()) {
+      cv::cornerSubPix(
+        gray, corners, cv::Size(11, 11), cv::Size(-1, -1),
+        cv::TermCriteria(cv::TermCriteria::EPS | cv::TermCriteria::COUNT, 50, 0.001));
+    }
+
+    obj_points.push_back(obj);
+    img_points.push_back(corners);
   }
-  return imgs;
 }
 
 }  // namespace iris

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <opencv2/opencv.hpp>
+#include "iris/camera.hpp"
 
 namespace iris
 {
@@ -15,10 +16,11 @@ struct CameraParams
 class CameraCalibrator
 {
 public:
-  explicit CameraCalibrator(cv::Size board_size, float square_size);
-  CameraParams calibrate(const std::vector<cv::Mat> & images);
+  explicit CameraCalibrator(Camera & camera, cv::Size board_size, float square_size);
+  CameraParams calibrate();
 
 private:
+  Camera & camera_;
   cv::Size borad_size_;
   float square_size_;
 };

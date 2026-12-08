@@ -3,7 +3,7 @@
 namespace iris
 {
 
-ThreadPool::ThreadPool(size_t num_workers, int max_waiting) : max_waiting_(max_waiting)
+ThreadPool::ThreadPool(size_t num_workers, int max_waiting) : max_waiting_(max_waiting), stop_(false)
 {
   for (size_t i = 0; i < num_workers; ++i) {
     workers_.emplace_back(std::thread([this] {

@@ -1,48 +1,23 @@
 #include "iris/camera_calibrate.hpp"
+#include "iris/chessboard_capture.hpp"
 
 namespace iris
 {
 
-CameraCalibrator::CameraCalibrator(cv::Size board_size, float square_size)
-: borad_size_(board_size), square_size_(square_size)
+CameraCalibrator::CameraCalibrator(Camera& camera, cv::Size board_size, float square_size)
+: camera_(camera), borad_size_(board_size), square_size_(square_size)
 {
 }
 
-CameraParams CameraCalibrator::calibrate(const std::vector<cv::Mat> & images)
+CameraParams CameraCalibrator::calibrate()
 {
   std::vector<std::vector<cv::Point3f>> objPoints;
   std::vector<std::vector<cv::Point2f>> imgPoints;
   cv::Size imgSize;
 
-  for (const auto & img : images) {
-    if (img.empty()) continue;
-    imgSize = img.size();
-
-    cv::Mat gray;
-    cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
-
-    std::vector<cv::Point2f> corners;
-
-    bool found = cv::findChessboardCorners(gray, borad_size_, corners);
-    if (!found) continue;
-
-    cv::cornerSubPix(
-      gray, corners, cv::Size(11, 11), cv::Size(-1, -1),
-      cv::TermCriteria(cv::TermCriteria::EPS | cv::TermCriteria::COUNT, 50, 0.001));
-
-    imgPoints.push_back(corners);
-
-    std::vector<cv::Point3f> obj;
-    for (int i = 0; i < borad_size_.height; ++i) {
-      for (int j = 0; j < borad_size_.width; ++j) {
-        obj.emplace_back(j * square_size_, i * square_size_, 0);
-      }
-    }
-    objPoints.push_back(obj);
-  }
+  chessboard_capture(camera_, borad_size_, square_size_, objPoints, imgPoints, imgSize);
 
   CameraParams camParams;
-
   std::vector<cv::Mat> rvecs, tvecs;
 
   camParams.error = cv::calibrateCamera(

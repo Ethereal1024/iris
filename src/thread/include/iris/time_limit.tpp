@@ -3,9 +3,9 @@
 namespace iris
 {
 
-template <typename F>
+template <typename F, typename Rep, typename Prd>
 std::future<std::invoke_result_t<F>> TimeLimit::invoke_time_limited(
-  std::chrono::milliseconds limit_time_ms, F && f)
+  std::chrono::duration<Rep, Prd> limit_time_ms, F && f)
 {
   auto fut = pool_.enqueue(std::forward<F>(f));
   if (!fut.valid()) return {};

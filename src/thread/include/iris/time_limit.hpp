@@ -13,9 +13,9 @@ class TimeLimit
 public:
   explicit TimeLimit(size_t n);
 
-  template <typename F>
+  template <typename F, typename Rep, typename Prd>
   std::future<std::invoke_result_t<F>> invoke_time_limited(
-    std::chrono::milliseconds limit_time_ms, F && f);
+    std::chrono::duration<Rep, Prd> limit_time_ms, F && f);
 
 private:
   ThreadPool pool_;

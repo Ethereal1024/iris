@@ -10,7 +10,11 @@ struct CameraParams
 {
   cv::Mat camera_matrix;
   cv::Mat dist_coeffs;
+  cv::Size image_size;
   double error;
+
+  bool save(const std::string& path) const;
+  bool load(const std::string& path);
 };
 
 class CameraCalibrator

@@ -11,8 +11,6 @@ class Detector
 {
 public:
   virtual ~Detector() = default;
-
-protected:
   virtual std::vector<T> detect(const cv::Mat & input) = 0;
 };
 

@@ -9,6 +9,8 @@ HikCamera::HikCamera(float exposure_ms, float gain)
 {
   MV_CC_DEVICE_INFO_LIST deviceList;
   MV_CC_EnumDevices(MV_USB_DEVICE, &deviceList);
+  if (deviceList.nDeviceNum == 0) throw std::runtime_error("No camera found!");
+
   MV_CC_CreateHandle(&handle_, deviceList.pDeviceInfo[0]);
   MV_CC_OpenDevice(handle_, MV_ACCESS_Exclusive, 0);
 

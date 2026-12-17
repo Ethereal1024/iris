@@ -12,7 +12,7 @@ public:
   ImageStamped read() override;
 
 private:
-  void * handle_;
+  void * handle_ = nullptr;
 };
 
 }  // namespace iris

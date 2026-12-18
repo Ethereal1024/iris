@@ -2,6 +2,7 @@
 
 #include <opencv2/opencv.hpp>
 #include "iris/camera.hpp"
+#include "iris/storage.hpp"
 
 namespace iris
 {
@@ -12,10 +13,14 @@ struct CameraParams
   cv::Mat dist_coeffs;
   cv::Size image_size;
   double error;
-
-  bool save(const std::string& path) const;
-  bool load(const std::string& path);
 };
+
+IRIS_SERIALIZE_DEF(CameraParams,
+  IRIS_SERIALIZE_ELEMENT(camera_matrix)
+  IRIS_SERIALIZE_ELEMENT(dist_coeffs)
+  IRIS_SERIALIZE_ELEMENT(image_size)
+  IRIS_SERIALIZE_ELEMENT(error)
+)
 
 class CameraCalibrator
 {

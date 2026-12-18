@@ -1,37 +1,9 @@
 #include "iris/camera_calibrate.hpp"
-
-#include <opencv2/core/utils/filesystem.hpp>
-
 #include "iris/chessboard_capture.hpp"
+#include "iris/storage.hpp"
 
 namespace iris
 {
-
-bool CameraParams::save(const std::string & path) const
-{
-  namespace fs = cv::utils::fs;
-  auto parent = fs::getParent(path);
-  if (!parent.empty() && !fs::createDirectories(parent)) return false;
-
-  cv::FileStorage storage(path, cv::FileStorage::WRITE);
-  if (!storage.isOpened()) return false;
-  storage << "camera_matrix" << camera_matrix;
-  storage << "dist_coeffs" << dist_coeffs;
-  storage << "image_size" << image_size;
-  storage << "error" << error;
-  return true;
-}
-
-bool CameraParams::load(const std::string & path)
-{
-  cv::FileStorage storage(path, cv::FileStorage::READ);
-  if (!storage.isOpened()) return false;
-  storage["camera_matrix"] >> camera_matrix;
-  storage["dist_coeff"] >> dist_coeffs;
-  storage["image_size"] >> image_size;
-  storage["error"] >> error;
-  return !camera_matrix.empty() && !dist_coeffs.empty();
-}
 
 CameraCalibrator::CameraCalibrator(Camera & camera, cv::Size board_size, float square_size)
 : camera_(camera), borad_size_(board_size), square_size_(square_size)

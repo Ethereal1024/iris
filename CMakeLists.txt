@@ -9,6 +9,7 @@ add_subdirectory(src/camera)
 add_subdirectory(src/detector)
 add_subdirectory(src/calibrate)
 add_subdirectory(src/thread)
+add_subdirectory(src/storage)
 
 add_library(${PROJECT_NAME} STATIC
   src/iris.cpp
@@ -23,4 +24,5 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
   iris::detector
   iris::calibrate
   iris::thread
+  iris::storage
 )

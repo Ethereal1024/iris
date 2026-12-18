@@ -30,6 +30,7 @@ void chessboard_capture(
   img_size = camera.read().image.size();
 
   TimeLimit limit(20);
+  int img_num = 0;
   while (true) {
     ImageStamped imgst = camera.read();
     cv::Mat & img = imgst.image;
@@ -67,10 +68,10 @@ void chessboard_capture(
       cv::cornerSubPix(
         gray, corners, cv::Size(11, 11), cv::Size(-1, -1),
         cv::TermCriteria(cv::TermCriteria::EPS | cv::TermCriteria::COUNT, 50, 0.001));
+      obj_points.push_back(obj);
+      img_points.push_back(corners);
+      std::cout << img_num++ << " images recorded\n";
     }
-
-    obj_points.push_back(obj);
-    img_points.push_back(corners);
   }
 }
 

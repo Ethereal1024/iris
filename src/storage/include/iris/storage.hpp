@@ -46,7 +46,7 @@ void field(const cv::FileNode & node, const char * key, T & obj)
 template <typename T>
 void write(cv::FileStorage & storage, const std::string & name, const T & obj)
 {
-  storage.startWriteStruct(name, cv::FileNode::MAP);
+  storage.startWriteStruct(name, cv::FileNode::MAP, cv::String());
   serialize(storage, obj, &obj);
   storage.endWriteStruct();
 }

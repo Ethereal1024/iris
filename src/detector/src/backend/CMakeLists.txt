@@ -6,7 +6,20 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(backend LANGUAGES CXX)
 
 find_package(OpenCV REQUIRED)
-find_package(CUDAToolkit REQUIRED)
+
+if(CMAKE_VERSION VERSION_LESS 3.17)
+    find_package(CUDA QUIET)
+    if(CUDA_FOUND)
+        add_library(CUDA::cudart INTERFACE IMPORTED)
+        target_link_libraries(CUDA::cudart INTERFACE ${CUDA_LIBRARIES})
+        target_include_directories(CUDA::cudart INTERFACE ${CUDA_INCLUDE_DIRS})
+        set(CUDAToolkit_FOUND TRUE)
+    else()
+        message(FATAL_ERROR "CUDA not found via legacy FindCUDA")
+    endif()
+else()
+    find_package(CUDAToolkit REQUIRED)
+endif()
 
 set(TENSORRT_ROOT "/usr/local/TensorRT-10.0.1.6" CACHE PATH "Path to TensorRT")
 
@@ -26,8 +39,8 @@ add_library(${PROJECT_NAME} STATIC
     tensorrt_backend.cpp
 )
 
-target_include_directories(${PROJECT_NAME} 
-PUBLIC
+target_include_directories(${PROJECT_NAME}
+    PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${OpenCV_INCLUDE_DIRS}
 )

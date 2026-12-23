@@ -51,7 +51,7 @@ target_include_directories(${PROJECT_NAME}
     ${OpenCV_INCLUDE_DIRS}
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
+target_include_directories(${PROJECT_NAME} PUBLIC
     ${TENSORRT_INCLUDE_DIR}
     ${CUDA_ARCH_INCLUDE_DIR}
 )

@@ -23,6 +23,12 @@ endif()
 
 set(TENSORRT_ROOT "/usr/local/TensorRT-10.0.1.6" CACHE PATH "Path to TensorRT")
 
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64")
+    set(CUDA_ARCH_INCLUDE_DIR "/usr/local/cuda/targets/aarch64-linux/include")
+else()
+    set(CUDA_ARCH_INCLUDE_DIR "/usr/local/cuda/include")
+endif()
+
 find_path(TENSORRT_INCLUDE_DIR NAMES NvInfer.h NvOnnxParser.h
     PATHS ${TENSORRT_ROOT}/include)
 
@@ -47,6 +53,7 @@ target_include_directories(${PROJECT_NAME}
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${TENSORRT_INCLUDE_DIR}
+    ${CUDA_ARCH_INCLUDE_DIR}
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC

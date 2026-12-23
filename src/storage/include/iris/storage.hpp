@@ -63,7 +63,10 @@ void read(const cv::FileNode & node, T & obj, const T & default_value)
 
 // the second and third param in serailize() aim to solve the difference between const ref and raw ref.
 
-#define IRIS_SERIALIZE_ELEMENT(element_name) field(st, #element_name, obj.element_name);
+#define IRIS_SERIALIZE_ELEMENT(element_name)    \
+  do {                                          \
+    field(st, #element_name, obj.element_name); \
+  } while (0)
 
 #define IRIS_SERIALIZE_DEF(obj_type, elements)            \
   template <typename Storage, typename T>                 \

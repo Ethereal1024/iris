@@ -16,10 +16,10 @@ struct CameraParams
 };
 
 IRIS_SERIALIZE_DEF(CameraParams,
-  IRIS_SERIALIZE_ELEMENT(camera_matrix)
-  IRIS_SERIALIZE_ELEMENT(dist_coeffs)
-  IRIS_SERIALIZE_ELEMENT(image_size)
-  IRIS_SERIALIZE_ELEMENT(error)
+  IRIS_SERIALIZE_ELEMENT(camera_matrix);
+  IRIS_SERIALIZE_ELEMENT(dist_coeffs);
+  IRIS_SERIALIZE_ELEMENT(image_size);
+  IRIS_SERIALIZE_ELEMENT(error);
 )
 
 class CameraCalibrator

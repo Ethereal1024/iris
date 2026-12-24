@@ -36,17 +36,7 @@ TensorrtBackend::TensorrtBackend(const std::string & path)
 {
   namespace fs = std::filesystem;
 
-  auto ends_with = [](const std::string & s, const std::string & suf) {
-    return s.size() >= suf.size() && s.rfind(suf) == s.size() - suf.size();
-  };
-
-  std::string engine_path = path;
-  if (ends_with(path, ".onnx")) {
-    engine_path.replace(path.rfind('.'), std::string::npos, ".engine");
-    if (!fs::exists(engine_path)) build_engine_from_onnx(path, engine_path);
-  }
-
-  std::ifstream file(engine_path, std::ios::binary | std::ios::ate);
+  std::ifstream file(path, std::ios::binary | std::ios::ate);
   std::streamsize size = file.tellg();
   file.seekg(0, std::ios::beg);
 
@@ -111,30 +101,6 @@ TensorrtBackend::~TensorrtBackend()
   if (context_) delete context_;
   if (engine_) delete engine_;
   if (runtime_) delete runtime_;
-}
-
-void TensorrtBackend::build_engine_from_onnx(
-  const std::string & onnx_path, const std::string & engine_path)
-{
-  auto builder = nvinfer1::createInferBuilder(logger_);
-  auto network = builder->createNetworkV2(0);
-
-  auto parser = nvonnxparser::createParser(*network, logger_);
-  parser->parseFromFile(onnx_path.c_str(), static_cast<int>(nvinfer1::ILogger::Severity::kWARNING));
-
-  auto config = builder->createBuilderConfig();
-  config->setMemoryPoolLimit(nvinfer1::MemoryPoolType::kWORKSPACE, 1ULL << 30);
-  config->setFlag(nvinfer1::BuilderFlag::kFP16);
-
-  auto serialized = builder->buildSerializedNetwork(*network, *config);
-
-  std::ofstream out(engine_path, std::ios::binary);
-  out.write(static_cast<const char *>(serialized->data()), serialized->size());
-
-  delete config;
-  delete parser;
-  delete network;
-  delete builder;
 }
 
 }  // namespace iris

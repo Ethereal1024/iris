@@ -70,7 +70,9 @@ void chessboard_capture(
         cv::TermCriteria(cv::TermCriteria::EPS | cv::TermCriteria::COUNT, 50, 0.001));
       obj_points.push_back(obj);
       img_points.push_back(corners);
-      std::cout << img_num++ << " images recorded\n";
+      cv::putText(
+        img, cv::format("%d images recorded", img_num++), cv::Point(20, 35),
+        cv::FONT_HERSHEY_SIMPLEX, 0.8, cv::Scalar(0, 255, 0), 2, cv::LINE_AA);
     }
   }
 }
